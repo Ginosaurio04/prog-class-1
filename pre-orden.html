@@ -6,7 +6,7 @@
     <title>Silent Hill 2 | Pre-Order</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -36,31 +36,38 @@
         }
         .img-frame { border: 1px solid #3d1c1c; padding: 4px; background: #000; }
         
+        /* Animación para que el icono de la radio parezca buscar señal */
         .radio-pulse {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            animation: radio-glow 2s ease-in-out infinite;
         }
-        @keyframes pulse {
+        @keyframes radio-glow {
             0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #8b0000); }
-            50% { opacity: .5; filter: drop-shadow(0 0 8px #8b0000); }
+            50% { opacity: 0.5; filter: drop-shadow(0 0 10px #ff0000); }
         }
     </style>
 </head>
 <body>
 
-<div class="relative flex min-h-screen w-full flex-col font-display z-30">
-    <header class="w-full flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/80 to-transparent">
-        <div class="flex items-center gap-3 group cursor-pointer">
-            <span class="material-symbols-outlined text-primary text-4xl">radio</span>
-            <a href="silent hill.html"><h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
-        </div>
-        <nav class="hidden md:flex items-center gap-12 font-display">
-            <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh historia.html">Historia</a>
-            <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh personajes.html">Personajes</a>
-            <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh media.html">Media</a>
-        </nav>
-    </header>
+<div class="relative flex min-h-screen w-full flex-col z-30">
+    <header class="w-full flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/80 to-transparent sticky top-0 z-50 backdrop-blur-sm">
+    <div class="flex items-center gap-4 group cursor-pointer">
+        <span class="material-symbols-outlined text-primary !text-4xl radio-pulse not-italic select-none" aria-hidden="true">
+            radio
+        </span>
+        <a href="silent hill.html">
+            <h2 class="text-white text-xl font-display font-medium tracking-[0.3em] uppercase group-hover:text-primary transition-colors">
+                Silent Hill 2
+            </h2>
+        </a>
+    </div>
+    <nav class="hidden md:flex items-center gap-12 font-display">
+        <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh historia.html">Historia</a>
+        <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh personajes.html">Personajes</a>
+        <a class="text-[10px] uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-all" href="sh media.html">Media</a>
+    </nav>
+</header>
 
-    <main class="flex-1 flex flex-col items-center justify-center relative pt-32 pb-20 px-6">
+    <main class="flex-1 flex flex-col items-center justify-center relative pt-20 pb-20 px-6">
         <div class="absolute inset-0 z-0 fog-overlay opacity-30"></div>
         
         <div class="relative z-10 max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -97,15 +104,14 @@
                     </button>
                 </div>
 
-                <div class="flex flex-wrap gap-6 items-center">
-                    <button class="font-distressed bg-primary/90 hover:bg-primary text-white px-10 py-5 tracking-widest text-sm transition-all hover:scale-105">
-                        RESERVAR AHORA
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md">
+                    <button class="flex-1 inline-flex items-center justify-center gap-3 font-distressed bg-primary hover:bg-red-700 text-white h-16 px-8 tracking-[0.2em] text-sm transition-all hover:scale-[1.02] shadow-xl">
+                        <span class="pt-1">RESERVAR AHORA</span>
                     </button>
-                   <a href="trailer.html"><button class="font-display border border-white/10 hover:border-primary/40 bg-white/5 h-16 px-10 text-white/60 hover:text-white transition-all tracking-widest text-xs uppercase">
-
-                        Ver Trailer
-
-                    </button></a>
+                    
+                    <a href="trailer.html" class="flex-1 inline-flex items-center justify-center gap-3 font-distressed border border-white/20 hover:border-white/60 text-white h-16 px-8 tracking-[0.2em] text-sm transition-all hover:bg-white/5 bg-transparent group">
+                        <span class="pt-1 uppercase tracking-widest">Ver Tráiler</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -117,13 +123,9 @@
                 <p class="font-distressed text-[10px] tracking-[0.5em] uppercase text-slate-600">Protocolo de Incidente 02-SH</p>
                 <p class="font-display italic text-sm text-slate-500">"Te estaré esperando en nuestro lugar especial."</p>
             </div>
-            
         </div>
     </footer>
 </div>
 
 </body>
 </html>
-
-
-
