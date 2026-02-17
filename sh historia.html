@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Silent Hill 2 | La carta de Mary</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-light": "#f8f6f6",
+              "background-dark": "#0a0a0a",
+              "fog-gray": "#2a2a2a",
+              "rust": "#482329",
+              "parchment": "#d2c5a9",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        body { font-family: "Newsreader", serif; cursor: crosshair }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+        }
+        .vignette { box-shadow: inset 0 0 250px rgba(0, 0, 0, 0.95) }
+        .parchment-texture {
+            background-color: #d2c5a9;
+            background-image: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5), inset 0 0 100px rgba(72, 35, 41, 0.1)
+        }
+        .ink-text {
+            color: #2c2420;
+            filter: sepia(0.2) contrast(1.1);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-stone-300 overflow-x-hidden selection:bg-primary/40 selection:text-white">
+<div class="grain-overlay"></div>
+
+<div class="fixed inset-0 z-0">
+    <div class="absolute inset-0 bg-black/60 z-10"></div>
+    <div class="absolute inset-0 vignette z-20"></div>
+    <img alt="Foggy Silent Hill" class="w-full h-full object-cover grayscale opacity-40 contrast-125" src="[Curiosidades] de La novela La Niebla de Stephen King_.jpg"/>
+</div>
+
+<div class="relative flex min-h-screen w-full flex-col font-display z-30">
+    <header class="w-full flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex items-center gap-3 group cursor-pointer">
+            <span class="material-symbols-outlined text-primary !text-3xl">radio</span>
+            <a href="silent hill.html"><h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
+        </div>
+        <nav class="hidden md:flex items-center gap-12">
+            <a class="text-white text-xs font-bold tracking-[0.4em] uppercase border-b-2 border-primary pb-1" href="#">Historia</a>
+            <a class="text-stone-400 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh personajes.html">Personajes</a>
+            <a class="text-stone-400 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh media.html">Media</a>
+            <a href="pre-orden.html" class="ml-4 border border-rust/40 px-6 py-2 text-[10px] tracking-[0.3em] uppercase text-stone-300 hover:bg-primary hover:text-white transition-all duration-500">Pre-Orden</a>
+        </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center py-20 px-6">
+        <div class="text-center mb-20 max-w-2xl">
+            <h1 class="text-primary text-[11px] tracking-[0.8em] uppercase mb-6 font-bold">Resumen de la Trama</h1>
+            <h2 class="text-white text-4xl md:text-6xl font-light italic tracking-tight leading-tight">"En mis sueños inquietos veo esa ciudad."</h2>
+            <div class="h-px w-24 bg-rust/60 mx-auto mt-10"></div>
+        </div>
+
+        <div class="relative max-w-3xl w-full mb-32 group">
+            <div class="parchment-texture p-10 md:p-16 relative transform -rotate-1 shadow-2xl transition-transform duration-700 group-hover:rotate-0">
+                <div class="relative ink-text space-y-6 text-lg md:text-2xl font-medium italic">
+                    <p>En mis sueños inquietos veo esa ciudad.</p>
+                    <p class="text-2xl md:text-3xl font-bold not-italic tracking-wider border-b border-black/10 w-fit">Silent Hill.</p>
+                    <p>Prometiste que me llevarías allí de nuevo algún día. Pero nunca lo hiciste.</p>
+                    <p>Bueno, ahora estoy sola ahí... En nuestro <span class="border-b border-rust/20">"lugar especial"</span>... Esperándote...</p>
+                    <p>Esperando a que vengas a verme.</p>
+                    <p>Pero nunca vienes.</p>
+                    <p>Y así espero, envuelta en mi capullo de dolor y soledad.</p>
+                    <p>Sé que te hice algo terrible. Algo que nunca me perdonarás.</p>
+                    <p class="pt-8 text-right text-xl md:text-3xl font-bold">— Mary</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-16">
+            <div class="space-y-4">
+                <h3 class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-4 flex items-center gap-2">
+                    <span class="w-8 h-px bg-primary/40"></span> La Llamada
+                </h3>
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed">
+                    James Sunderland recibe una carta escrita a mano por su difunta esposa, tres años después de que ella falleciera. La carta lo invita a su <strong>"lugar especial"</strong> en el pueblo de Silent Hill.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-4 flex items-center gap-2">
+                    <span class="w-8 h-px bg-primary/40"></span> La Caída
+                </h3>
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed">
+                    Mientras navega por la espesa niebla, encuentra a otros perdidos en sus propios purgatorios. La ciudad manifiesta su culpa reprimida en formas biológicas grotescas.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-4 flex items-center gap-2">
+                    <span class="w-8 h-px bg-primary/40"></span> El Encuentro
+                </h3>
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed">
+                    James encuentra a Maria, una mujer idéntica a Mary pero de personalidad volátil. Su presencia es un recordatorio constante de lo que perdió y lo que deseaba.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-4 flex items-center gap-2">
+                    <span class="w-8 h-px bg-primary/40"></span> La Revelación
+                </h3>
+                <p class="text-stone-300 text-lg md:text-xl font-light leading-relaxed">
+                    En las profundidades del Hotel Lakeview, James descubre la verdad tras la muerte de Mary. Los monstruos se revelan como manifestaciones de su propia necesidad de castigo.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-40">
+            <a href="silent hill.html" class="inline-block px-16 py-5 border border-rust/40 text-stone-400 hover:bg-primary hover:text-white hover:border-primary transition-all duration-700 text-xs font-bold tracking-[0.6em] uppercase">
+    Regreso a la niebla
+</a>
+        </div>
+    </main>
+
+    <footer class="bg-background-dark/95 backdrop-blur-md border-t border-rust/20 py-16 px-8 mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">radio</span>
+                <span class="text-white font-bold tracking-widest uppercase text-sm">Silent Hill Archive</span>
+            </div>
+            <p class="text-stone-600 text-[10px] uppercase tracking-[0.4em]">© 2026. All restless dreams reserved.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

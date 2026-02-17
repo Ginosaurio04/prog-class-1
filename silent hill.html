@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Silent Hill 2 | En mis sueños Inquietos...</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-dark": "#0a0a0a",
+              "rust": "#482329",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: "Newsreader", serif; cursor: crosshair }
+        .grain-overlay {
+            pointer-events: none; position: fixed; inset: 0; z-index: 50; opacity: 0.04;
+            background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+        }
+        .vignette { box-shadow: inset 0 0 250px rgba(0, 0, 0, 0.95) }
+        .distressed-text {
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 17, 50, 0.2);
+            letter-spacing: 0.15em;
+        }
+        .img-frame {
+            border: 1px solid rgba(72, 35, 41, 0.4);
+            background: #000;
+            padding: 6px;
+            transition: all 0.6s ease;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-stone-300 overflow-x-hidden selection:bg-primary/40">
+<div class="grain-overlay"></div>
+
+<div class="relative flex min-h-screen w-full flex-col font-display z-30">
+    <header class="fixed top-0 w-full z-40 flex items-center justify-between px-8 md:px-20 py-6 bg-gradient-to-b from-black/90 to-transparent">
+        <div class="flex items-center gap-4 group cursor-pointer">
+            <span class="material-symbols-outlined text-primary !text-4xl">radio</span>
+            <a href="silent hill.html"><h2 class="text-white text-2xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
+        </div>
+        <nav class="hidden md:flex items-center gap-12">
+            <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh historia.html">Historia</a>
+            <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh personajes.html">Personajes</a>
+            <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh media.html">Media</a>
+            <a href="pre-orden.html" class="ml-4 border border-rust/40 px-6 py-2 text-[10px] tracking-[0.3em] uppercase text-stone-300 hover:bg-primary hover:text-white transition-all duration-300">
+             Pre-Orden
+            </a>
+        </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center justify-center relative min-h-screen pt-20 px-8 text-center">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-black/60 z-10"></div>
+            <div class="absolute inset-0 vignette z-20"></div>
+            <img class="w-full h-full object-cover grayscale opacity-40 contrast-125" src="[Curiosidades] de La novela La Niebla de Stephen King_.jpg" alt="Foggy Background"/>
+        </div>
+
+        <div class="relative z-30 max-w-6xl space-y-8">
+            <div class="flex items-center justify-center gap-6 text-primary mb-4">
+                <span class="w-20 h-px bg-primary/40"></span>
+                <span class="material-symbols-outlined !text-5xl animate-pulse">radio</span>
+                <span class="w-20 h-px bg-primary/40"></span>
+            </div>
+            
+            <p class="text-primary/80 italic text-2xl md:text-3xl font-light tracking-wide animate-pulse">
+                "En mis sueños inquietos veo ese pueblo..."
+            </p>
+            
+            <h1 class="text-white text-7xl md:text-[11rem] font-bold distressed-text uppercase leading-none py-4">
+                Silent Hill 2
+            </h1>
+            
+            <p class="text-stone-400 text-xl md:text-3xl max-w-4xl mx-auto font-light leading-relaxed tracking-wide italic">
+                Experimenta una obra maestra del terror psicológico. <br>
+                La niebla te espera. ¿Estás listo para enfrentar la verdad?
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 z-30 flex flex-col items-center gap-4 opacity-50">
+            <span class="text-xs tracking-[0.5em] uppercase font-bold text-white">Descender</span>
+            <div class="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
+        </div>
+    </main>
+
+    <section class="relative z-30 bg-background-dark px-8 md:px-20 py-40 border-t border-rust/20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16 max-w-7xl mx-auto">
+            
+            <div class="group">
+                <div class="img-frame aspect-[4/5] overflow-hidden mb-10 relative shadow-2xl">
+                    <img alt="The Story" class="w-full h-full object-cover grayscale contrast-125 transition-transform duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100" src="James Sunderland.jpg"/>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="text-primary text-xl font-bold tracking-widest uppercase">01</span>
+                    </div>
+                </div>
+                <h3 class="text-white text-4xl font-light italic mb-6 tracking-wide group-hover:text-primary transition-colors">Un viaje a la culpa</h3>
+                <p class="text-stone-500 text-xl leading-relaxed font-light italic">
+                    Sigue a James Sunderland mientras desciende a las profundidades de una ciudad que manifiesta sus recuerdos reprimidos más oscuros.
+                </p>
+            </div>
+
+            <div class="group">
+                <div class="img-frame aspect-[4/5] overflow-hidden mb-10 relative shadow-2xl">
+                    <img alt="The Atmosphere" class="w-full h-full object-cover grayscale contrast-125 transition-transform duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100" src="Art Prints by SMrry.jpg"/>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="text-primary text-xl font-bold tracking-widest uppercase">02</span>
+                    </div>
+                </div>
+                <h3 class="text-white text-4xl font-light italic mb-6 tracking-wide group-hover:text-primary transition-colors">El otro mundo</h3>
+                <p class="text-stone-500 text-xl leading-relaxed font-light italic">
+                    Sea testigo de los aterradores cambios desde la silenciosa niebla hasta la decadencia industrial del Otro Mundo.
+                </p>
+            </div>
+
+            <div class="group">
+                <div class="img-frame aspect-[4/5] overflow-hidden mb-10 relative shadow-2xl">
+                    <img alt="The Creatures" class="w-full h-full object-cover grayscale contrast-125 transition-transform duration-1000 group-hover:scale-110 opacity-70 group-hover:opacity-100" src="Silent Hill 2 Remake Pyramid Head.jpg"/>
+                    <div class="absolute bottom-8 left-8">
+                        <span class="text-primary text-xl font-bold tracking-widest uppercase">03</span>
+                    </div>
+                </div>
+                <h3 class="text-white text-4xl font-light italic mb-6 tracking-wide group-hover:text-primary transition-colors">Miedo manifestado</h3>
+                <p class="text-stone-500 text-xl leading-relaxed font-light italic">
+                    Encuentra monstruosidades icónicas que representan las complejidades de la psique humana y la experiencia traumática.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative bg-[#050505] py-60 flex flex-col items-center justify-center overflow-hidden border-t border-rust/10">
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-rust via-transparent to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-white text-5xl md:text-8xl font-bold tracking-tighter italic opacity-80 distressed-text">
+                "No soy tu Mary."
+            </h2>
+            <div class="mt-12 flex justify-center">
+                <div class="w-40 h-px bg-primary/40"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-background-dark border-t border-rust/20 py-20 px-8 md:px-20 relative z-30">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary !text-3xl">radio</span>
+                <span class="text-white font-bold tracking-[0.3em] uppercase text-lg italic">Silent Hill Archive</span>
+            </div>
+            <p class="text-stone-600 text-xs uppercase tracking-[0.5em]">© 2026. All restless dreams reserved.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

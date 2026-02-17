@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Silent Hill 2 | Las almas perdidas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-dark": "#070707",
+              "rust": "#482329",
+              "grime": "#121212",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: "Newsreader", serif;
+                cursor: crosshair;
+                background-color: #070707;
+            }
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            opacity: 0.06;
+            background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+        }
+        .character-name {
+            text-shadow: 4px 4px 10px rgba(0, 0, 0, 1), 0 0 20px rgba(212, 17, 50, 0.2);
+            letter-spacing: 0.15em;
+        }
+        
+        @keyframes revealFromFog {
+            from { opacity: 0; filter: blur(15px); transform: translateY(30px); }
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+        .fade-in-fog {
+            animation: revealFromFog 1.5s ease-out forwards;
+        }
+
+        @keyframes static-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .radio-signal {
+            animation: static-blink 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-radar {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-radar {
+            animation: pulse-radar 2s infinite ease-in-out;
+        }
+
+        .vignette {
+            box-shadow: inset 0 0 300px rgba(0, 0, 0, 0.95);
+        }
+
+        /* --- ESTILOS DE LOS EXPEDIENTES (MODALES) --- */
+        .modal-expediente {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-expediente.active {
+            display: flex;
+        }
+
+        .documento-archivo {
+            background: #e2d9c5;
+            color: #231f20;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border: 1px solid #b5a48b;
+            font-family: 'Courier New', Courier, monospace;
+            transform: rotate(-1deg);
+        }
+
+        .sello-rojo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 3px solid #d41132;
+            color: #d41132;
+            padding: 5px 10px;
+            transform: rotate(15deg);
+            font-weight: bold;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="text-stone-300 overflow-x-hidden selection:bg-primary/40">
+<div class="grain-overlay"></div>
+
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/95 to-transparent">
+    <div class="flex items-center gap-3 group cursor-pointer">
+        <span class="material-symbols-outlined text-primary !text-3xl radio-signal">radio</span>
+        <a href="silent hill.html"><h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
+    </div>
+    <nav class="hidden md:flex items-center gap-12">
+        <a class="text-stone-400 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh historia.html">Historia</a>
+        <a class="text-primary text-xs font-bold tracking-[0.5em] uppercase border-b border-primary/40 pb-1" href="#">personajes</a>
+        <a class="text-stone-400 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh media.html">Media</a>
+        <a href="pre-orden.html" class="ml-4 border border-rust/40 px-6 py-2 text-[10px] tracking-[0.3em] uppercase text-stone-300 hover:bg-primary hover:text-white transition-all duration-500">Pre-Orden</a>
+    </nav>
+</header>
+
+<main class="relative z-10 pt-40 pb-20">
+    <div class="max-w-7xl mx-auto px-8">
+        
+        <div class="mb-32 text-center fade-in-fog">
+            <p class="text-primary text-xs tracking-[0.6em] uppercase font-bold mb-4 opacity-70">Expediente de Psique</p>
+            <h1 class="text-white text-5xl md:text-7xl character-name font-bold uppercase mb-6 italic">Las Almas Perdidas</h1>
+            <div class="w-32 h-px bg-rust mx-auto opacity-40"></div>
+        </div>
+
+        <div class="space-y-48">
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-24 group fade-in-fog">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute -top-4 -left-4 z-20 bg-primary/10 backdrop-blur-sm border border-primary/30 px-4 py-2">
+                        <p class="text-[9px] text-primary font-bold uppercase tracking-[0.3em]">Sujeto: 001-J</p>
+                    </div>
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-rust/30 relative shadow-2xl">
+                        <img alt="James" class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="James Sunderland - Silent Hill 2 Remake.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">Protagonista</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-primary transition-colors duration-500">James Sunderland</h2>
+                    <div class="flex gap-6 mb-8 text-[10px] uppercase tracking-widest text-stone-500 font-mono border-y border-rust/20 py-3">
+                        <span class="border-r border-rust/40 pr-6">Edad: 29</span>
+                        <span class="border-r border-rust/40 pr-6">Estado: Estable/Frágil</span>
+                        <span>Vínculo: Mary S.</span>
+                    </div>
+                    <p class="text-stone-500 text-base leading-relaxed font-light mb-10">Atrapado entre la memoria y la locura, James busca respuestas en un pueblo que manifiesta sus miedos más profundos.</p>
+                    <button onclick="openModal('modal-james')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-rust/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-stone-400 group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">Analizar Psique</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-24 group fade-in-fog">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute -top-4 -right-4 z-20 bg-primary/10 backdrop-blur-sm border border-primary/30 px-4 py-2">
+                        <p class="text-[9px] text-primary font-bold uppercase tracking-[0.3em]">Sujeto: 002-M</p>
+                    </div>
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-rust/30 relative shadow-2xl">
+                        <img alt="Maria" class="w-full h-full object-cover grayscale brightness-75 transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="Maria silent hill 2 remake.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center md:items-end md:text-right">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">La Ilusión</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-primary transition-colors duration-500">Maria</h2>
+                    <div class="flex gap-6 mb-8 text-[10px] uppercase tracking-widest text-stone-500 font-mono border-y border-rust/20 py-3">
+                        <span class="border-r border-rust/40 pr-6">Edad: ??</span>
+                        <span class="border-r border-rust/40 pr-6">Origen: Desconocido</span>
+                        <span>Vínculo: Deseo</span>
+                    </div>
+                    <p class="text-stone-500 text-base leading-relaxed font-light mb-10">Ella es el eco de un deseo proyectado en la niebla, una guía que es a la vez consuelo y castigo.</p>
+                    <button onclick="openModal('modal-maria')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-rust/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-stone-400 group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">Rastrear Origen</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-24 group fade-in-fog pb-10">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute -top-4 -left-4 z-20 bg-primary/10 backdrop-blur-sm border border-primary/30 px-4 py-2">
+                        <p class="text-[9px] text-primary font-bold uppercase tracking-[0.3em]">Sujeto: 003-A</p>
+                    </div>
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-rust/30 relative shadow-2xl">
+                        <img alt="Angela" class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="Angela Orosco Silent Hill 2 Remake.png"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">El alma ardiente</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-primary transition-colors duration-500">Angela Orosco</h2>
+                    <div class="flex gap-6 mb-8 text-[10px] uppercase tracking-widest text-stone-500 font-mono border-y border-rust/20 py-3">
+                        <span class="border-r border-rust/40 pr-6">Edad: 19</span>
+                        <span class="border-r border-rust/40 pr-6">Trauma: Fuego</span>
+                        <span>Vínculo: Madre</span>
+                    </div>
+                    <p class="text-stone-500 text-base leading-relaxed font-light mb-10">Una joven que deambula en busca de su madre, viendo el pueblo desde una perspectiva de llamas.</p>
+                    <button onclick="openModal('modal-angela')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-rust/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-stone-400 group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">Ver su Fuego</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-10 mb-20 flex flex-col items-center justify-center fade-in-fog">
+                <div class="w-full max-w-md h-px bg-gradient-to-r from-transparent via-rust/30 to-transparent mb-12"></div>
+                <div class="text-center group">
+                    <p class="text-stone-600 text-[9px] tracking-[0.4em] uppercase mb-6 group-hover:text-primary transition-colors duration-700">Se detectan señales adicionales</p>
+                    <a href="mas-personajes.html" class="relative inline-flex items-center justify-center px-10 py-4 border border-rust/30 overflow-hidden transition-all duration-500 hover:border-primary group/more">
+                        <div class="absolute inset-0 bg-primary/5 -translate-x-full group-hover/more:translate-x-full transition-transform duration-[1.5s]"></div>
+                        <span class="relative z-10 flex items-center gap-3 text-stone-400 group-hover/more:text-white text-[10px] tracking-[0.6em] uppercase font-bold transition-all">
+                            <span class="material-symbols-outlined !text-sm animate-radar">radar</span>
+                            Localizar más almas
+                        </span>
+                        <div class="absolute top-0 left-0 w-2 h-2 border-t border-l border-rust group-hover/more:border-primary transition-colors"></div>
+                        <div class="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-rust group-hover/more:border-primary transition-colors"></div>
+                    </a>
+                    <p class="mt-6 text-stone-700 text-[8px] uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 italic">Eddie D. / Laura / Mary S. / Pyramid Head</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div id="modal-james" class="modal-expediente">
+    <div class="documento-archivo">
+        <div class="sello-rojo">CONFIDENCIAL</div>
+        <h3 class="text-xl font-bold mb-4">ARCHIVO PSICOLÓGICO: SUJETO 001-J</h3>
+        <p class="text-sm mb-4"><strong>REPORTE:</strong> El paciente muestra signos de culpabilidad reprimida. Afirma haber recibido correspondencia de su esposa fallecida. Posible psicosis inducida por trauma.</p>
+        <p class="text-xs italic text-stone-600 border-l-2 border-stone-400 pl-4">"Mary... ¿realmente estás en nuestro lugar especial?"</p>
+        <button onclick="closeModal('modal-james')" class="mt-8 text-xs font-bold uppercase border-b border-black">Cerrar Archivo</button>
+    </div>
+</div>
+
+<div id="modal-maria" class="modal-expediente">
+    <div class="documento-archivo">
+        <div class="sello-rojo">ANOMALÍA</div>
+        <h3 class="text-xl font-bold mb-4">REGISTRO DE CAMPO: SUJETO 002-M</h3>
+        <p class="text-sm mb-4"><strong>NOTA:</strong> Su existencia desafía la lógica médica. Posee recuerdos que no le pertenecen. Parece adaptarse a los deseos del observador.</p>
+        <p class="text-xs italic text-stone-600 border-l-2 border-stone-400 pl-4">"No soy tu Mary... pero puedo ser quien tú quieras."</p>
+        <button onclick="closeModal('modal-maria')" class="mt-8 text-xs font-bold uppercase border-b border-black">Cerrar Archivo</button>
+    </div>
+</div>
+
+<div id="modal-angela" class="modal-expediente">
+    <div class="documento-archivo">
+        <div class="sello-rojo">TRAUMA NIVEL 5</div>
+        <h3 class="text-xl font-bold mb-4">REPORTE DE INCIDENTE: SUJETO 003-A</h3>
+        <p class="text-sm mb-4"><strong>EVALUACIÓN:</strong> La paciente percibe su entorno en llamas constantes. El cuchillo que porta es una herramienta de defensa y castigo propio.</p>
+        <p class="text-xs italic text-stone-600 border-l-2 border-stone-400 pl-4">"Para mí... siempre es así."</p>
+        <button onclick="closeModal('modal-angela')" class="mt-8 text-xs font-bold uppercase border-b border-black">Cerrar Archivo</button>
+    </div>
+</div>
+
+<div class="fixed inset-0 pointer-events-none vignette z-20"></div>
+
+<footer class="bg-black border-t border-rust/20 py-16 px-8 relative z-30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary radio-signal">radio</span>
+            <span class="text-white font-bold tracking-[0.3em] uppercase text-sm">Silent Hill Archive</span>
+        </div>
+        <p class="text-stone-700 text-[10px] uppercase tracking-[0.3em]">Signal Locked. Protocol 02-S</p>
+    </div>
+</footer>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Cerrar al hacer clic fuera
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-expediente')) {
+            event.target.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+</script>
+
+</body>
+</html>

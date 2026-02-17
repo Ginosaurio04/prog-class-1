@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SH2 | Archivos Restringidos</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-dark": "#070707",
+              "rust": "#482329",
+              "grime": "#121212",
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: "Newsreader", serif;
+                cursor: crosshair;
+                background-color: #070707;
+            }
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            opacity: 0.06;
+            background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+        }
+        .character-name {
+            text-shadow: 4px 4px 10px rgba(0, 0, 0, 1), 0 0 20px rgba(212, 17, 50, 0.2);
+            letter-spacing: 0.15em;
+        }
+        @keyframes revealFromFog {
+            from { opacity: 0; filter: blur(15px); transform: translateY(30px); }
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+        .fade-in-fog {
+            animation: revealFromFog 1.5s ease-out forwards;
+        }
+        .vignette {
+            box-shadow: inset 0 0 300px rgba(0, 0, 0, 0.95);
+        }
+
+        /* --- ESTILOS DE LOS EXPEDIENTES --- */
+        .modal-expediente {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-expediente.active { display: flex; }
+
+        .documento-archivo {
+            background: #e2d9c5;
+            color: #231f20;
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            border: 1px solid #b5a48b;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Variación Corrupta para Pyramid Head */
+        .archivo-corrupto {
+            background: #1a1a1a;
+            color: #d41132;
+            border: 2px solid #d41132;
+        }
+
+        .sello-rojo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 3px solid #d41132;
+            color: #d41132;
+            padding: 5px 10px;
+            transform: rotate(15deg);
+            font-weight: bold;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="text-stone-300 overflow-x-hidden selection:bg-primary/40">
+<div class="grain-overlay"></div>
+
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/95 to-transparent">
+    <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-primary !text-3xl">history_edu</span>
+        <h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Archivos Clasificados</h2>
+    </div>
+    <a href="javascript:history.back()" class="text-stone-500 hover:text-white text-[10px] tracking-[0.4em] uppercase transition-all flex items-center gap-2">
+        <span class="material-symbols-outlined !text-sm">arrow_back</span> Regresar
+    </a>
+</header>
+
+<main class="relative z-10 pt-40 pb-20">
+    <div class="max-w-7xl mx-auto px-8">
+        
+        <div class="mb-32 text-center fade-in-fog">
+            <h1 class="text-white text-5xl md:text-7xl character-name font-bold uppercase mb-6 italic">Manifestaciones Secundarias</h1>
+            <div class="w-32 h-px bg-rust mx-auto opacity-40"></div>
+        </div>
+
+        <div class="space-y-48">
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-24 group fade-in-fog">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-rust/30 relative">
+                        <img alt="Eddie" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" src="Eddie Dombrowski Icon.png"/>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">La Culpa Reactiva</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-primary transition-colors">Eddie Dombrowski</h2>
+                    <p class="text-stone-500 text-base mb-10">Un joven cuya mente ha colapsado bajo el peso del acoso. Para él, el pueblo es un campo de tiro donde nadie volverá a reírse.</p>
+                    <button onclick="openModal('modal-eddie')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-rust/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-stone-400 group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">Ver Perfil Criminal</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-24 group fade-in-fog">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-rust/30 relative">
+                        <img alt="Laura" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" src="Laura.png"/>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center md:items-end md:text-right">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">La Inocencia</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-primary transition-colors">Laura</h2>
+                    <p class="text-stone-500 text-base mb-10">La única que no ve monstruos. Su pureza la protege de las manifestaciones que castigan a James.</p>
+                    <button onclick="openModal('modal-laura')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-rust/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-stone-400 group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">Analizar Inocencia</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-24 group fade-in-fog pb-32">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="aspect-[4/5] bg-grime overflow-hidden border border-primary/40 relative">
+                        <img alt="Pyramid Head" class="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-1000" src="HEAR ME OUT!!.png"/>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 flex flex-col justify-center">
+                    <span class="text-primary font-bold tracking-[0.4em] uppercase text-xs mb-2">El Verdugo</span>
+                    <h2 class="text-white text-5xl md:text-6xl font-bold mb-6 character-name uppercase group-hover:text-red-600 transition-colors">Pyramid Head</h2>
+                    <p class="text-stone-500 text-base mb-10">Manifestación física de la necesidad de castigo. Es implacable, eterno y necesario.</p>
+                    <button onclick="openModal('modal-pyramid')" class="w-fit relative overflow-hidden group/btn px-10 py-3 border border-primary/40 hover:border-primary transition-all">
+                        <span class="relative z-10 text-primary group-hover/btn:text-white text-[10px] tracking-[0.5em] uppercase font-bold">¿Deseas sufrir?</span>
+                        <div class="absolute inset-0 bg-primary translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="modal-eddie" class="modal-expediente">
+    <div class="documento-archivo">
+        <div class="sello-rojo">VIOLENTO</div>
+        <h3 class="text-xl font-bold mb-4">REPORTE POLICIAL: DOMBROWSKI, E.</h3>
+        <p class="text-sm mb-4"><strong>OBSERVACIÓN:</strong> El sujeto muestra una desconexión total con la empatía. Justifica sus actos violentos como "defensa propia" contra burlas imaginarias.</p>
+        <p class="text-xs italic text-stone-600 border-l-2 border-stone-400 pl-4">"Matar a una persona no es para tanto... solo pones el arma en su cabeza y... ¡PUM!"</p>
+        <button onclick="closeModal('modal-eddie')" class="mt-8 text-xs font-bold uppercase border-b border-black">Cerrar Reporte</button>
+    </div>
+</div>
+
+<div id="modal-laura" class="modal-expediente">
+    <div class="documento-archivo">
+        <div class="sello-rojo">SIN RIESGO</div>
+        <h3 class="text-xl font-bold mb-4">NOTA DE ADOPCIÓN: LAURA</h3>
+        <p class="text-sm mb-4"><strong>REPORTE:</strong> No percibe anomalías en el entorno. Su realidad permanece intacta. El único vínculo emocional registrado es con la paciente Mary S.</p>
+        <p class="text-xs italic text-stone-600 border-l-2 border-stone-400 pl-4">"James, tú no querías a Mary realmente. ¡Te odio!"</p>
+        <button onclick="closeModal('modal-laura')" class="mt-8 text-xs font-bold uppercase border-b border-black">Cerrar Nota</button>
+    </div>
+</div>
+
+<div id="modal-pyramid" class="modal-expediente">
+    <div class="documento-archivo archivo-corrupto">
+        <div class="sello-rojo">PELIGRO</div>
+        <h3 class="text-xl font-bold mb-4">SUJETO DESCONOCIDO: [REDACTADO]</h3>
+        <p class="text-sm mb-4"><strong>ESTADO:</strong> INDESTRUCTIBLE. Existe únicamente mientras el observador mantenga su sentimiento de culpa. El Gran Cuchillo es el peso de sus pecados.</p>
+        <p class="text-xs italic text-red-400 border-l-2 border-red-800 pl-4">"No puedes huir de lo que hiciste en la habitación 312."</p>
+        <button onclick="closeModal('modal-pyramid')" class="mt-8 text-xs font-bold uppercase border-b border-white">SALIR</button>
+    </div>
+</div>
+
+<div class="fixed inset-0 pointer-events-none vignette z-20"></div>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).classList.add('active');
+        document.body.style.overflow = 'hidden'; 
+    }
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-expediente')) {
+            event.target.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+</script>
+
+</body>
+</html>

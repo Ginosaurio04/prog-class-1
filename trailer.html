@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SH2 Archive | Cinema Vault</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-dark": "#050505",
+              "rust": "#482329",
+            },
+            fontFamily: {
+              "display": ["Newsreader", "serif"]
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                background-color: #050505;
+                color: #d6d3d1;
+                font-family: 'Newsreader', serif;
+                /* CAMBIO AQUÍ: Permitir scroll vertical */
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+        }
+        
+        /* Línea de escaneo sutil */
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(212, 17, 50, 0.05);
+            position: fixed;
+            z-index: 50;
+            top: 0;
+            left: 0;
+            animation: scan 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .video-container {
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .crt-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 70%, rgba(0,0,0,0.5) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/30">
+    <div class="scanline"></div>
+    
+    <nav class="w-full flex items-center justify-between px-8 py-8 z-50">
+        <a href="javascript:history.back()" class="flex items-center gap-2 group">
+            <span class="material-symbols-outlined text-primary group-hover:-translate-x-1 transition-transform">arrow_back</span>
+            <span class="text-white text-[10px] tracking-[0.4em] uppercase font-bold">Volver al archivo</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <div class="size-2 bg-primary animate-pulse rounded-full"></div>
+            <span class="text-stone-500 text-[9px] uppercase tracking-widest">Señal Estable</span>
+        </div>
+    </nav>
+
+    <main class="flex flex-col items-center justify-start min-h-screen px-6 md:px-20 pb-20">
+        <div class="w-full max-w-6xl mt-10 space-y-8">
+            
+            <div class="space-y-2">
+                <span class="text-primary text-xs font-bold tracking-[0.6em] uppercase block opacity-80">Visual Record // RE-02</span>
+                <h1 class="text-white text-4xl md:text-5xl font-bold uppercase italic tracking-tighter">Trailer Oficial</h1>
+            </div>
+
+            <div class="video-container aspect-video w-full bg-[#0a0a0a] group overflow-hidden">
+                <div class="crt-overlay"></div>
+                
+                <iframe 
+                    class="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-700" 
+                    src="https://www.youtube.com/embed/pyC_qiW_4ZY?rel=0&modestbranding=1" 
+                    title="Silent Hill 2 Trailer" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+
+                <div class="absolute top-4 left-4 border-t border-l border-primary/40 w-6 h-6 pointer-events-none"></div>
+                <div class="absolute top-4 right-4 border-t border-r border-primary/40 w-6 h-6 pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 border-b border-l border-primary/40 w-6 h-6 pointer-events-none"></div>
+                <div class="absolute bottom-4 right-4 border-b border-r border-primary/40 w-6 h-6 pointer-events-none"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pt-10 border-t border-white/5">
+                <div class="md:col-span-2">
+                    <h4 class="text-white text-xs font-bold uppercase tracking-[0.3em] mb-4">Descripción del Registro</h4>
+                    <p class="text-stone-500 text-sm leading-relaxed font-light">
+                        Este metraje contiene fragmentos recuperados de la memoria de James Sunderland. 
+                        Las imágenes muestran una versión distorsionada del pueblo, manifestada a través 
+                        de la culpa y el castigo. No se recomienda la visualización prolongada.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <span class="block text-primary text-[10px] font-bold uppercase tracking-widest mb-1">Origen</span>
+                        <span class="text-white text-xs uppercase tracking-[0.2em]">Cinta Recuperada - SH-02</span>
+                    </div>
+                    <div>
+                        <span class="block text-primary text-[10px] font-bold uppercase tracking-widest mb-1">Sujeto</span>
+                        <span class="text-white text-xs uppercase tracking-[0.2em]">James S.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-20"></div>
+        </div>
+    </main>
+
+    <footer class="py-10 text-center opacity-20">
+        <p class="text-[8px] tracking-[0.5em] uppercase text-stone-600">Property of Konami / Silent Hill Archive</p>
+    </footer>
+
+</body>
+</html>

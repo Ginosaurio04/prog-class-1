@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SH2 | Deep Memories</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#d41132",
+              "background-dark": "#080808",
+              "rust": "#482329",
+            },
+          },
+        },
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                background-color: #080808;
+                color: #d6d3d1;
+                font-family: 'Newsreader', serif;
+                overflow-x: hidden;
+            }
+        }
+        .grain-overlay {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            opacity: 0.06;
+        }
+        .static-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.03);
+            background-color: #0f0f0f;
+        }
+        .static-hover img {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, filter;
+        }
+        .static-hover:hover img {
+            filter: contrast(140%) brightness(60%) grayscale(0.2);
+            transform: scale(1.05);
+        }
+        .static-effect {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            transition: opacity 0.1s steps(2);
+            mix-blend-mode: overlay;
+        }
+        .static-hover:hover .static-effect {
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary/40">
+    <div class="grain-overlay"></div>
+
+    <header class="fixed top-0 w-full z-40 flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black to-transparent">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary !text-3xl">radio</span>
+            <h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Deep Archive</h2>
+        </div>
+        <a href="javascript:history.back()" class="text-stone-500 hover:text-white text-[10px] tracking-[0.4em] uppercase transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined !text-sm">close</span> Cerrar Capa
+        </a>
+    </header>
+
+    <main class="relative z-10 pt-40 pb-32 px-6 md:px-20">
+        <div class="mb-16 border-l-2 border-primary pl-6">
+            <span class="text-primary text-xs font-bold tracking-[0.5em] uppercase mb-2 block italic">Layer 03: Subconscious</span>
+            <h1 class="text-white text-5xl md:text-6xl font-bold uppercase tracking-tighter opacity-90">Recuerdos Recuperados</h1>
+            <p class="text-stone-500 max-w-2xl mt-4 font-light italic">
+                La niebla se disipa en las profundidades. Registros adicionales encontrados en los niveles inferiores de la psique.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="static-hover group cursor-pointer aspect-[4/5]">
+                <div class="static-effect"></div>
+                <img alt="Toluca Prison" class="w-full h-full object-cover grayscale" src="silent hill.png"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 z-20">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-[0.3em] mb-1">Registro 07-P</p>
+                    <h3 class="text-white text-xl italic tracking-tight">Prisión de Toluca</h3>
+                    <p class="text-stone-400 text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">"El peso de los crímenes olvidados."</p>
+                </div>
+            </div>
+
+            <div class="static-hover group cursor-pointer aspect-[4/5]">
+                <div class="static-effect"></div>
+                <img alt="Labyrinth" class="w-full h-full object-cover grayscale" src="Room in the Labyrinth with the face puzzle_.png"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 z-20">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-[0.3em] mb-1">Registro 08-L</p>
+                    <h3 class="text-white text-xl italic tracking-tight">El Laberinto</h3>
+                    <p class="text-stone-400 text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">"Donde el tiempo y el espacio se quiebran."</p>
+                </div>
+            </div>
+
+            <div class="static-hover group cursor-pointer aspect-[4/5]">
+                <div class="static-effect"></div>
+                <img alt="Lakeview Hotel" class="w-full h-full object-cover grayscale" src="Lakeview Hotel.png"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 z-20">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-[0.3em] mb-1">Registro 09-H</p>
+                    <h3 class="text-white text-xl italic tracking-tight">Lakeview Hotel</h3>
+                    <p class="text-stone-400 text-[10px] mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">"Nuestro lugar especial."</p>
+                </div>
+            </div>
+
+            <div class="static-hover group cursor-pointer aspect-video md:col-span-2">
+                <div class="static-effect"></div>
+                <img alt="Apartments" class="w-full h-full object-cover grayscale" src="Wood Side Apartments Walkthrough and Guide ____.png"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-8 left-8 z-20">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-[0.3em] mb-1">Registro 10-A</p>
+                    <h3 class="text-white text-2xl italic tracking-tight">Apartamentos Wood Side</h3>
+                </div>
+            </div>
+
+            <div class="static-hover group cursor-pointer aspect-square">
+                <div class="static-effect"></div>
+                <img alt="Historical Society" class="w-full h-full object-cover grayscale" src="Silent Hill Historical Society.png"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-6 left-6 z-20">
+                    <p class="text-[10px] text-primary font-bold uppercase tracking-[0.3em] mb-1">Registro 11-S</p>
+                    <h3 class="text-white text-xl italic tracking-tight">Sociedad Histórica</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-20 flex justify-center">
+            <a href="javascript:history.back()" class="px-10 py-4 border border-rust text-stone-500 hover:text-white hover:bg-rust/20 transition-all duration-300 uppercase text-[10px] tracking-[0.5em]">
+                Regresar a la superficie
+            </a>
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-stone-800 text-[9px] uppercase tracking-[0.4em]">Fin del registro recuperado. La señal se debilita.</p>
+    </footer>
+</body>
+</html>
