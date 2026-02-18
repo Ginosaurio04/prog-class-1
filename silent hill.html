@@ -41,6 +41,13 @@
             padding: 6px;
             transition: all 0.6s ease;
         }
+        .radio-pulse {
+            animation: radio-glow 2s ease-in-out infinite;
+        }
+        @keyframes radio-glow {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #d41132); }
+            50% { opacity: 0.5; filter: drop-shadow(0 0 10px #ff3b4f); }
+        }
     </style>
 </head>
 <body class="bg-background-dark text-stone-300 overflow-x-hidden selection:bg-primary/40">
@@ -49,16 +56,13 @@
 <div class="relative flex min-h-screen w-full flex-col font-display z-30">
     <header class="fixed top-0 w-full z-40 flex items-center justify-between px-8 md:px-20 py-6 bg-gradient-to-b from-black/90 to-transparent">
         <div class="flex items-center gap-4 group cursor-pointer">
-            <span class="material-symbols-outlined text-primary !text-4xl">radio</span>
+            <span class="material-symbols-outlined text-primary !text-4xl radio-pulse">radio</span>
             <a href="silent hill.html"><h2 class="text-white text-2xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
         </div>
         <nav class="hidden md:flex items-center gap-12">
             <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh historia.html">Historia</a>
             <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh personajes.html">Personajes</a>
             <a class="text-stone-400 hover:text-white text-sm font-bold tracking-[0.4em] uppercase transition-all" href="sh media.html">Media</a>
-            <a href="pre-orden.html" class="ml-4 border border-rust/40 px-6 py-2 text-[10px] tracking-[0.3em] uppercase text-stone-300 hover:bg-primary hover:text-white transition-all duration-300">
-             Pre-Orden
-            </a>
         </nav>
     </header>
 
@@ -72,7 +76,7 @@
         <div class="relative z-30 max-w-6xl space-y-8">
             <div class="flex items-center justify-center gap-6 text-primary mb-4">
                 <span class="w-20 h-px bg-primary/40"></span>
-                <span class="material-symbols-outlined !text-5xl animate-pulse">radio</span>
+                <span class="material-symbols-outlined !text-5xl animate-pulse radio-pulse">radio</span>
                 <span class="w-20 h-px bg-primary/40"></span>
             </div>
             
@@ -152,12 +156,17 @@
                 <div class="w-40 h-px bg-primary/40"></div>
             </div>
         </div>
+        <div class="mt-12 flex justify-center">
+                <a href="trailer.html" class="inline-flex items-center justify-center gap-3 font-distressed border-2 border-white/10 hover:border-white/40 text-white h-14 px-8 tracking-[0.2em] text-lg transition-all hover:bg-white/5 bg-transparent group">
+                    <span class="uppercase tracking-widest">Ver Tráiler</span>
+                </a>
+            </div>
     </section>
 
     <footer class="bg-background-dark border-t border-rust/20 py-20 px-8 md:px-20 relative z-30">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
             <div class="flex items-center gap-4">
-                <span class="material-symbols-outlined text-primary !text-3xl">radio</span>
+                <span class="material-symbols-outlined text-primary !text-3xl radio-pulse">radio</span>
                 <span class="text-white font-bold tracking-[0.3em] uppercase text-lg italic">Silent Hill Archive</span>
             </div>
             <p class="text-stone-600 text-xs uppercase tracking-[0.5em]">© 2026. All restless dreams reserved.</p>

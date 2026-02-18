@@ -78,6 +78,14 @@
         .vignette-heavy {
             box-shadow: inset 0 0 120px rgba(0,0,0,0.9);
         }
+
+        .radio-pulse {
+            animation: radio-glow 2s ease-in-out infinite;
+        }
+        @keyframes radio-glow {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #d41132); }
+            50% { opacity: 0.5; filter: drop-shadow(0 0 10px #ff3b4f); }
+        }
     </style>
 </head>
 <body class="selection:bg-primary/40 selection:text-white">
@@ -85,16 +93,13 @@
 
 <header class="fixed top-0 w-full z-40 flex items-center justify-between px-8 md:px-20 py-8 bg-gradient-to-b from-black/95 to-transparent">
     <div class="flex items-center gap-3 group cursor-pointer">
-        <span class="material-symbols-outlined text-primary !text-3xl">radio</span>
+        <span class="material-symbols-outlined text-primary !text-4xl radio-pulse">radio</span>
         <a href="silent hill.html"><h2 class="text-white text-xl font-medium tracking-[0.3em] uppercase">Silent Hill 2</h2></a>
     </div>
     <nav class="hidden md:flex items-center gap-12">
         <a class="text-stone-500 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh historia.html">Historia</a>
         <a class="text-stone-500 hover:text-white text-xs font-medium tracking-[0.4em] uppercase transition-all" href="sh personajes.html">Personajes</a>
         <a class="text-white border-b border-primary pb-1 text-xs font-medium tracking-[0.4em] uppercase" href="#">Media</a>
-        <a href="pre-orden.html" class="ml-4 border border-rust/40 px-6 py-2 text-[10px] tracking-[0.3em] uppercase text-stone-300 hover:bg-primary hover:text-white transition-all duration-300">
-             Pre-Orden
-        </a>
     </nav>
 </header>
 
